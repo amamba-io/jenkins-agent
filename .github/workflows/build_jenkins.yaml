@@ -40,7 +40,6 @@ jobs:
           source_image="docker://docker.io/jenkins/inbound-agent:${{ env.INBOUND-AGENT-VERSION }}"
           target_image="docker://ghcr.io/${{ github.repository_owner }}/inbound-agent"
           skopeo copy -f oci --multi-arch all "$source_image" "$target_image:${{ env.INBOUND-AGENT-VERSION }}"
-          skopeo copy -f oci --multi-arch all "$source_image" "$target_image:jdk21"
       - name: build jenkins
         uses: docker/build-push-action@v6
         with:
