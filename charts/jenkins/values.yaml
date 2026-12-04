@@ -29,6 +29,8 @@ Master:
   HostNetworking: false
   AdminUser: admin
   AdminPassword: ""
+  # Existing Secret in the release namespace. Include event-proxy-token when the event proxy is enabled.
+  ExistingSecret: ""
   resources: {}
     # requests:
     #   cpu: "1"

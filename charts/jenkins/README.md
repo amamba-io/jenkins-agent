@@ -26,6 +26,10 @@ $ helm install --name my-release stable/jenkins
 
 The following tables list the configurable parameters of the Jenkins chart and their default values.
 
+### Install with an existing Secret
+
+Set `Master.ExistingSecret` to a Secret in the release namespace. Provide `jenkins-admin-user` and `jenkins-admin-password`. If the event proxy is enabled, provide `event-proxy-token` in the same Secret.
+
 ### Jenkins Master
 | Parameter                                           | Description                                                                      | Default                                                                       |
 | ---                                                 | ---                                                                              | ---                                                                           |
