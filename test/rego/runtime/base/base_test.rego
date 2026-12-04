@@ -13,7 +13,7 @@ test_casc_with_valid_image if {
 		"apiVersion": "v1",
 		"kind": "ConfigMap",
 		"metadata": {"name": "jenkins-casc-config"},
-		"data": {"jenkins.yaml": "jenkins:\n  clouds:\n    - kubernetes:\n        templates:\n          - name: \"base\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"base\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-base:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n          - name: \"nodejs\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"nodejs\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-nodejs:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n"},
+		"data": {"jenkins.yaml": "jenkins:\n  clouds:\n    - kubernetes:\n        templates:\n          - name: \"base\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"base\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-base:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:3396.ve02b_5cde31b_2-5-alpine3.24-jdk21\"\n          - name: \"nodejs\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"nodejs\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-nodejs:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:3396.ve02b_5cde31b_2-5-alpine3.24-jdk21\"\n"},
 	}
 	no_violations with input as tests
 }
@@ -23,7 +23,7 @@ test_casc_with_invalid_base if {
 		"apiVersion": "v1",
 		"kind": "ConfigMap",
 		"metadata": {"name": "jenkins-casc-config"},
-		"data": {"jenkins.yaml": "jenkins:\n  clouds:\n    - kubernetes:\n        templates:\n          - name: \"base\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"base\"\n              image: \"base:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n          - name: \"nodejs\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"nodejs\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-nodejs:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n"},
+		"data": {"jenkins.yaml": "jenkins:\n  clouds:\n    - kubernetes:\n        templates:\n          - name: \"base\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"base\"\n              image: \"base:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:3396.ve02b_5cde31b_2-5-alpine3.24-jdk21\"\n          - name: \"nodejs\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"nodejs\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-nodejs:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:3396.ve02b_5cde31b_2-5-alpine3.24-jdk21\"\n"},
 	}
 	deny["'base' should not use image: 'base:latest'"] with input as tests
 }
@@ -33,9 +33,9 @@ test_casc_with_invalid_jnlp if {
 		"apiVersion": "v1",
 		"kind": "ConfigMap",
 		"metadata": {"name": "jenkins-casc-config"},
-		"data": {"jenkins.yaml": "jenkins:\n  clouds:\n    - kubernetes:\n        templates:\n          - name: \"base\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"base\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-base:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n         - name: \"nodejs\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"nodejs\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-nodejs:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n"},
+		"data": {"jenkins.yaml": "jenkins:\n  clouds:\n    - kubernetes:\n        templates:\n          - name: \"base\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"base\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-base:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:jdk21\"\n         - name: \"nodejs\"\n            namespace: \"jenkins\"\n            containers:\n            - name: \"nodejs\"\n              image: \"ghcr.io/amamba-io/jenkins-agent-nodejs:latest\"\n            - name: \"jnlp\"\n              image: \"ghcr.io/amamba-io/inbound-agent:3396.ve02b_5cde31b_2-5-alpine3.24-jdk21\"\n"},
 	}
-	deny["'jnlp' should not use image: 'inbound-agent:jdk21'"] with input as tests
+	deny["'jnlp' should not use image: 'ghcr.io/amamba-io/inbound-agent:jdk21'"] with input as tests
 }
 
 test_default_deployments_image if {
@@ -46,11 +46,11 @@ test_default_deployments_image if {
 			"initContainers": [
 				{
 					"name": "copy-auth-plugin",
-					"image": "ghcr.io/amamba-io/jenkins:latest-2.541.3",
+					"image": "ghcr.io/amamba-io/jenkins:latest-2.580.3",
 				},
 				{
 					"name": "copy-default-config",
-					"image": "ghcr.io/amamba-io/jenkins:latest-2.541.3",
+					"image": "ghcr.io/amamba-io/jenkins:latest-2.580.3",
 				},
 				{
 					"name": "opentelemetry-auto-instrumentation",
@@ -60,7 +60,7 @@ test_default_deployments_image if {
 			"containers": [
 				{
 					"name": "jenkins",
-					"image": "ghcr.io/amamba-io/jenkins:latest-2.541.3",
+					"image": "ghcr.io/amamba-io/jenkins:latest-2.580.3",
 				},
 				{
 					"name": "event-proxy",
@@ -79,11 +79,11 @@ test_cotainers_missing if {
 		"spec": {"template": {"spec": {
 			"initContainers": [{
 				"name": "copy-default-config",
-				"image": "ghcr.io/amamba-io/jenkins:latest-2.541.3",
+				"image": "ghcr.io/amamba-io/jenkins:latest-2.580.3",
 			}],
 			"containers": [{
 				"name": "jenkins",
-				"image": "ghcr.io/amamba-io/jenkins:latest-2.541.3",
+				"image": "ghcr.io/amamba-io/jenkins:latest-2.580.3",
 			}],
 		}}},
 	}

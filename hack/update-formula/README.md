@@ -11,7 +11,7 @@
    在 [jenkins官方仓库](https://github.com/jenkinsci/jenkins)的release页面找到指定的版本，下载war包；
 
 ```shell
-JENKINS_VERSION=2.541.3
+JENKINS_VERSION=2.580.3
 wget https://github.com/jenkinsci/jenkins/releases/download/jenkins-$JENKINS_VERSION/jenkins.war
 ```
 
@@ -89,7 +89,7 @@ jcli cwp --install-artifacts --config-path formula.yaml --batch-mode --show-prog
 ```
 
 > 构建的时候最好使用 java 8， 否则可能会报错：Unable to make field private final java.util.Comparator java.util.TreeMap.comparator accessible
-> 通过 export JAVA\_HOME=/path/to/jdk 来指定构建和运行的jdk版本. 推荐的版本（构建war包时使用java 8, 运行时使用java 17）
+> 通过 export JAVA\_HOME=/path/to/jdk 来指定构建和运行的jdk版本. 推荐的版本（构建war包时使用java 8, 运行时使用 Java 21）
 
 构建完成后会在 `tmp/output/target` 目录下生成jenkins-1.0-SNAPSHOT.war文件，war包中已经包含了插件，可以直接运行；
 
@@ -171,7 +171,7 @@ pipeline {
 
 在构建的过程中可能会出现jnlp连接的错误，需要检查以下几点：
 
-- jnlp镜像的版本，可以在dockerhub上选择合适的版本，例如 `jenkins/inbound-agent:jdk17`
+- jnlp镜像的版本，可以在dockerhub上选择合适的版本，例如当前固定的 `jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-alpine3.24-jdk21`
 - jnlp无法连接jenkins master，需要检查
   - 启动jenkins的时候JENKINS\_OPTS 是否包含 “-Djenkins.model.Jenkins.slaveAgentPort=50000”
   - jenkins的50000端口是否能连接，通过 `telnet jenkinsIP 50000` 进行检查
@@ -185,7 +185,7 @@ pipeline {
 
 #### Mac 上切换 JDK 版本
 
-构建 war 包推荐使用 Java 8，运行 Jenkins 推荐使用 Java 17。
+构建 war 包推荐使用 Java 8，Jenkins 2.580.3 运行使用 Java 21。
 
 查看已安装的 JDK：
 
@@ -199,8 +199,8 @@ pipeline {
 # 切换到 Java 8
 export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
 
-# 切换到 Java 17
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+# 切换到 Java 21
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 ```
 
 #### 使用 ktctl 在本地验证 K8s 环境
