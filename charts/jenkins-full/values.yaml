@@ -20,7 +20,7 @@ Master:
     SchedulerName: ""
   Name: jenkins-master
   Image: "amamba-io/jenkins"
-  ImageTag: "latest-2.541.3"
+  ImageTag: "latest-2.580.3"
   ImagePullPolicy: "IfNotPresent"
   ImagePullSecret: ""
   Component: "jenkins-master"
@@ -104,7 +104,6 @@ Master:
   CSRF:
     DefaultCrumbIssuer:
       Enabled: true
-      ProxyCompatability: true
   CLI: false
   # Kubernetes service type for the JNLP slave service
   # SETTING THIS TO "LoadBalancer" IS A HUGE SECURITY RISK: https://github.com/kubernetes/charts/issues/1341
@@ -350,7 +349,7 @@ Master:
 Agent:
   Enabled: true
   Image: "amamba-io/inbound-agent"
-  ImageTag: jdk21
+  ImageTag: 3396.ve02b_5cde31b_2-5-alpine3.24-jdk21
   CustomJenkinsLabels: []
   Component: "jenkins-inbound-agent"
   Privileged: false

@@ -7,16 +7,16 @@ war:
   groupId: org.jenkins-ci.main
   artifactId: jenkins-war
   source:
-    version: 2.541.3
+    version: 2.580.3
 plugins:
 - groupId: io.jenkins
   artifactId: configuration-as-code
   source:
-    version: 2077.v41f1011a_5110
+    version: 2153.v419360f1db_66
 - groupId: io.jenkins.blueocean
   artifactId: blueocean
   source:
-    version: 1.27.25
+    version: 1.27.26
 - groupId: org.jenkins-ci.plugins
   artifactId: antisamy-markup-formatter
   source:
@@ -24,15 +24,15 @@ plugins:
 - groupId: org.jenkins-ci.plugins
   artifactId: build-timeout
   source:
-    version: 1.40
+    version: "1.41"
 - groupId: org.csanchez.jenkins.plugins
   artifactId: kubernetes
   source:
-    version: 4423.vb_59f230b_ce53
+    version: 4560.vc25b_83890c34
 - groupId: org.jenkins-ci.plugins
   artifactId: generic-webhook-trigger
   source:
-    version: 2.4.1
+    version: 2.5.0
 - groupId: org.jenkins-ci.plugins
   artifactId: localization-zh-cn
   source:
@@ -40,7 +40,7 @@ plugins:
 - groupId: org.jenkinsci.plugins
   artifactId: managed-scripts
   source:
-    version: 1.5.6
+    version: 1.6.157.v9a_ca_a_6796cf4
 - groupId: org.jenkins-ci.plugins
   artifactId: pam-auth
   source:
@@ -48,27 +48,27 @@ plugins:
 - groupId: org.jenkins-ci.plugins
   artifactId: javadoc
   source:
-    version: 354.vee1a_660b_4990
+    version: 412.vfb_3b_0b_829063
 - groupId: org.jenkins-ci.plugins
   artifactId: junit
   source:
-    version: 1403.vd9d1413fd205
+    version: 1458.1460.vd53b_087eeb_2c
 - groupId: org.jenkins-ci.plugins
   artifactId: ldap
   source:
-    version: 807.v7d7de30930cf
+    version: 825.v2fca_37dd5b_cb_
 - groupId: org.jenkins-ci.plugins
   artifactId: matrix-auth
   source:
-    version: 3.2.10
+    version: "3.3"
 - groupId: org.jenkins-ci.plugins
   artifactId: role-strategy
   source:
-    version: 848.va_a_ea_673cf0b_c
+    version: 933.veec76415202f
 - groupId: org.jenkins-ci.plugins
   artifactId: sonar
   source:
-    version: 2.18.2
+    version: 2.19.1
 - groupId: org.jenkins-ci.plugins
   artifactId: mailer
   source:
@@ -84,7 +84,7 @@ plugins:
 - groupId: org.jenkins-ci.plugins
   artifactId: subversion
   source:
-    version: 1303.vcfd9679fb_c12
+    version: 1351.v86fb_1d6b_e10e
 - groupId: org.jenkins-ci.plugins.pipeline-stage-view
   artifactId: pipeline-stage-view
   source:
@@ -92,31 +92,31 @@ plugins:
 - groupId: org.jenkins-ci.plugins
   artifactId: prometheus
   source:
-    version: 852.v317db_5d17a_b_0
+    version: 873.v054598e6e84d
 - groupId: io.jenkins.plugins
   artifactId: generic-event
   source:
-    version: 49.v8cdd8314e99d
+    version: 54.vafb5314cd6a7
 - groupId: io.jenkins.plugins
   artifactId: file-parameters
   source:
-    version: 425.v3fa_801681b_5e
+    version: 433.va_0b_80359d54d
 - groupId: org.jenkins-ci.plugins
   artifactId: support-core
   source:
-    version: 1801.v76b_389d2deec
+    version: 1876.va_195a_b_645f3f
 - groupId: org.jenkins-ci.plugins
   artifactId: docker-workflow
   source:
-    version: 634.vedc7242b_eda_7
+    version: 653.v2f2c08eff0ec
 - groupId: io.jenkins.blueocean
   artifactId: blueocean-executor-info
   source:
-    version: 1.27.25
+    version: 1.27.26
 - groupId: org.jenkins-ci.plugins
   artifactId: cloudbees-disk-usage-simple
   source:
-    version: 256.v20ec4eb_884f1
+    version: 275.v56e74c9dd0d3
 - groupId: org.jenkins-ci.plugins
   artifactId: conditional-buildstep
   source:
@@ -128,15 +128,64 @@ plugins:
 - groupId: com.cloudbees.jenkins.plugins
   artifactId: kubernetes-credentials-provider
   source:
-    version: 1.303.vdfcf47fb_b_fef
+    version: 1.324.v5271cd145cb_1
 - groupId: org.jenkins-ci.main
   artifactId: maven-plugin
   source:
-    version: 3.27
+    version: "3.28"
 - groupId: org.jenkins-ci.tools
   artifactId: git-parameter
   source:
-    version: 462.vdcf3df2ed2ca_
+    version: 462.463.v496a_59f698e5
+- groupId: io.jenkins.plugins
+  artifactId: auth-commons
+  source:
+    version: 4.v3a_81b_3693e3d
+- groupId: io.jenkins.plugins
+  artifactId: nimbus-jose-jwt-api
+  source:
+    version: 10.11-15.v24b_c5b_fddeb_d
+- groupId: org.jenkins-ci.plugins
+  artifactId: credentials-binding
+  source:
+    version: 728.v902a_273b_8947
+- groupId: org.jenkins-ci.plugins
+  artifactId: git-client
+  source:
+    version: 6.7.1
+- groupId: com.coravy.hudson.plugins.github
+  artifactId: github
+  source:
+    version: 1.47.0
+- groupId: org.jenkins-ci.plugins
+  artifactId: github-branch-source
+  source:
+    version: 1988.v87ea_66346560
+- groupId: org.jenkins-ci.plugins
+  artifactId: htmlpublisher
+  source:
+    version: 429
+- groupId: org.jenkins-ci.plugins
+  artifactId: pipeline-build-step
+  source:
+    version: 605.v00486e8f4b_3e
+- groupId: io.jenkins.plugins
+  artifactId: pipeline-groovy-lib
+  source:
+    version: 822.vc95f70dea_db_7
+- groupId: org.jenkins-ci.plugins
+  artifactId: script-security
+  source:
+    version: 1436.1438.v3dc5ef7d16f2
+- groupId: org.jenkins-ci.plugins.workflow
+  artifactId: workflow-cps
+  source:
+    version: 4403.4405.va_b_cdb_b_d0b_89f
+- groupId: org.jenkins-ci.plugins.workflow
+  artifactId: workflow-multibranch
+  source:
+    version: 842.v3a_b_59b_57b_e6e
+
 systemProperties:
   hudson.security.csrf.DefaultCrumbIssuer.EXCLUDE_SESSION_ID: 'true'
 groovyHooks:

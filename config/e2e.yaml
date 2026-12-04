@@ -8,13 +8,13 @@ Master:
     SchedulerName: ""
   Name: jenkins-master
   Image: "amamba-io/jenkins"
-  ImageTag: "${VERSION}-2.541.3"
+  ImageTag: "${VERSION}-2.580.3"
 
 fullnameOverride: jenkins
 
 Agent:
   Image: "amamba-io/inbound-agent"
-  ImageTag: jdk21
+  ImageTag: 3396.ve02b_5cde31b_2-5-alpine3.24-jdk21
   Builder:
     Base:
       Image: amamba-io/jenkins-agent-base

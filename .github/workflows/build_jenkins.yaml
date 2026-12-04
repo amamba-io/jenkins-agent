@@ -19,8 +19,9 @@ jobs:
   build-jenkins:
     runs-on: ubuntu-24.04
     env:
-      JENKINS-VERSION: 2.541.3
-      INBOUND-AGENT-VERSION: jdk21
+      JENKINS-VERSION: 2.580.3
+      # The official Alpine 3.24 variant includes the fix for CVE-2026-60002.
+      INBOUND-AGENT-VERSION: 3396.ve02b_5cde31b_2-5-alpine3.24-jdk21
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -35,7 +36,11 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: sync jnlp image
-        run: skopeo copy -f oci --multi-arch all docker://docker.io/jenkins/inbound-agent:${{ env.INBOUND-AGENT-VERSION }} docker://ghcr.io/${{ github.repository_owner }}/inbound-agent:${{ env.INBOUND-AGENT-VERSION }}
+        run: |
+          source_image="docker://docker.io/jenkins/inbound-agent:${{ env.INBOUND-AGENT-VERSION }}"
+          target_image="docker://ghcr.io/${{ github.repository_owner }}/inbound-agent"
+          skopeo copy -f oci --multi-arch all "$source_image" "$target_image:${{ env.INBOUND-AGENT-VERSION }}"
+          skopeo copy -f oci --multi-arch all "$source_image" "$target_image:jdk21"
       - name: build jenkins
         uses: docker/build-push-action@v6
         with:
@@ -53,6 +58,9 @@ jobs:
       - name: Convert Image to OCI Format
         run: |
           skopeo copy -f oci  --multi-arch all --retry-times 3 docker://ghcr.io/${{ github.repository_owner }}/jenkins:${{ inputs.container_tag }}-${{ env.JENKINS-VERSION }} docker://ghcr.io/${{ github.repository_owner }}/jenkins:${{ inputs.container_tag }}-${{ env.JENKINS-VERSION }}
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            skopeo copy -f oci --multi-arch all --retry-times 3 docker://ghcr.io/${{ github.repository_owner }}/jenkins:${{ inputs.container_tag }}-${{ env.JENKINS-VERSION }} docker://ghcr.io/${{ github.repository_owner }}/jenkins:latest-${{ env.JENKINS-VERSION }}
+          fi
           skopeo copy -f oci  --multi-arch all --retry-times 3 docker://ghcr.io/${{ github.repository_owner }}/jenkins:latest docker://ghcr.io/${{ github.repository_owner }}/jenkins:latest
           
           skopeo inspect docker://ghcr.io/${{ github.repository_owner }}/jenkins:${{ inputs.container_tag }}-${{ env.JENKINS-VERSION }} | jq ".LayersData[0].MIMEType" | grep "oci" || {  echo "Error: ghcr.io/${{ github.repository_owner }}/jenkins:${{ inputs.container_tag }}-${{ env.JENKINS-VERSION }} is not in oci format" ; exit 1 ;}

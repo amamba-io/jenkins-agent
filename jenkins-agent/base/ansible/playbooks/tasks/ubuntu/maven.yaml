@@ -1,7 +1,14 @@
 - name: Install Java
   apt:
-    name: openjdk-{{ java_version }}-jdk
+    name: "openjdk-{{ java_version }}-jdk{{ minimum_version }}"
+    update_cache: true
     state: present
+  vars:
+    # Ubuntu Noble security baselines for CVE-2026-114938.
+    minimum_versions:
+      "17": ">=17.0.21.1+2-1~24.04.1"
+      "21": ">=21.0.13.1+2-1~24.04.1"
+    minimum_version: "{{ minimum_versions.get(java_version | string, '') }}"
   when: java_version is defined and java_version != ""
   retries: 3
   delay: 5

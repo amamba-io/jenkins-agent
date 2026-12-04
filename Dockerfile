@@ -17,7 +17,8 @@ RUN jcli cwp --install-artifacts --config-path formula.yaml --batch-mode --show-
 # must after at `jcli cwp` avoid overwrite
 RUN ./hack/download_auth_plugin_hpi.sh -v
 
-FROM jenkins/jenkins:2.541.3-jdk21
+# The official Alpine variant includes the OpenSSH and OpenSSL security backports.
+FROM jenkins/jenkins:2.580.3-alpine-jdk21
 COPY --from=build /tmp/output/target/jenkins-1.0-SNAPSHOT.war /usr/share/jenkins/jenkins.war
 COPY --from=build /tmp/daocloud-oic-auth.hpi /usr/share/jenkins/ref/plugins/daocloud-oic-auth.hpi
 ENV JAVA_OPTS -Djenkins.install.runSetupWizard=false
