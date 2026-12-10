@@ -4,9 +4,6 @@ RUN sed -i 's|http://archive.ubuntu.com|http://mirrors.aliyun.com|g' /etc/apt/so
 RUN apt-get update -y && apt-get --no-install-recommends install curl wget openjdk-11-jre-headless ca-certificates maven bzip2 -y
 RUN curl -fL --retry 3 --retry-delay 5 --connect-timeout 10 -o /tmp/jcli-linux-amd64.tar.gz https://github.com/jenkins-zh/jenkins-cli/releases/latest/download/jcli-linux-amd64.tar.gz
 RUN tar -xzf /tmp/jcli-linux-amd64.tar.gz -C /usr/local/bin
-RUN curl -fL --retry 3 --retry-delay 5 --connect-timeout 10 -o /tmp/phantomjs-2.1.1-linux-x86_64.tar.bz2 https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-linux-x86_64.tar.bz2
-RUN tar -jxf /tmp/phantomjs-2.1.1-linux-x86_64.tar.bz2 -C /tmp
-RUN mv /tmp/phantomjs-2.1.1-linux-x86_64/bin/phantomjs /usr/local/bin
 COPY formula.yaml /
 COPY remove-bundle-plugins.groovy /
 COPY hack/download_auth_plugin_hpi.sh hack/download_auth_plugin_hpi.sh
